@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- Review unused vault images with thumbnails and full-size previews, select individual files and move them to the local vault trash after a fresh reference check.
+- Review unused vault images with thumbnails and full-size previews, select individual files and move them to the configured system or Obsidian trash after a fresh reference check. The command keeps images when permanent deletion is enabled.
 - Add Patch Publisher for offline WeChat and RedNote previews. Copy rich articles, captions or card images, save standalone HTML and export numbered PNGs. Notes can choose their own themes, covers and page breaks.
 - Drag or zoom RedNote cover images and save the crop with the note. Open the offline user guide from the preview toolbar or the new Patch Publisher settings group, which also holds the export folder and WeChat CSS.
 - Choose a WeChat accent, section heading style, typography and advanced rendering options. Edit RedNote cover text and dates in the preview and save chosen images as Obsidian wikilinks.

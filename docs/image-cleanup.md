@@ -4,7 +4,7 @@ Run **Patches: Review unused images** from the command palette. The review shows
 
 **Move to trash** rechecks references for the selected images and skips files that have been linked, replaced, renamed or modified since the preview. If a reference source cannot be read, the scan stops before moving any files. If source documents change during the operation, the remaining files stay in place. The result reports how many selected images moved and how many were kept.
 
-Images go to the vault’s local `.trash` folder. To recover one, show hidden files in your file manager and move the image back to its original vault path. Obsidian can add a numerical suffix to distinguish duplicate filenames in the trash.
+The destination follows **Settings → Files and links → Deleted files**. Use your operating system’s restore command for system trash. For Obsidian trash, show hidden files in your file manager and move the image from the vault’s `.trash` folder back to its original path. If the preference is **Permanently delete** or a recoverable destination cannot be confirmed, the command stops and keeps the remaining images.
 
 ## Reference coverage
 

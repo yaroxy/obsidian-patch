@@ -22,6 +22,7 @@ export class CardGallery {
       const box = figure.createDiv({ cls: 'obsidian-patch-publisher-card-page' });
       const caption = figure.createEl('figcaption', { text: label });
       if (i === 0 && book.editableCover) {
+        caption.addClass('obsidian-patch-publisher-crop-caption');
         caption.createSpan({ text: 'Drag to position · Scroll to zoom', cls: 'obsidian-patch-publisher-crop-hint' });
         const reset = caption.createEl('button', { text: 'Reset crop', attr: { type: 'button' } });
         reset.onclick = event => { event.stopPropagation(); cropChanged(CENTERED_CROP, true); };

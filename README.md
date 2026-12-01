@@ -26,7 +26,7 @@ On desktop, dragging the window with Line Width enabled now avoids repeated chec
 
 ## In development
 
-Run **Patches: Review unused images** to see local thumbnails and vault paths. Click a thumbnail to inspect it at full size. All images start unchecked. **Move to trash** rechecks your selection and sends eligible images to the vault’s `.trash` folder, where you can recover them. [Image cleanup details](docs/image-cleanup.md)
+Run **Patches: Review unused images** to see local thumbnails and vault paths. Click a thumbnail to inspect it at full size. All images start unchecked. **Move to trash** rechecks your selection and uses the system or Obsidian trash configured under **Settings → Files and links → Deleted files**. If you chose permanent deletion, the command keeps the images. [Image cleanup details](docs/image-cleanup.md)
 
 Open a Markdown note and run **Patches: Open Patch Publisher**. WeChat offers eight article themes, preset or custom accent colors, section heading styles, rich-text copy and standalone HTML. RedNote offers 17 card themes and numbered 1080 px-wide PNGs. Open **Layout settings → Cover** to edit the title, author, date and summary, then drag and zoom the cover photo in the preview. Both platforms work offline with local images, including property wikilinks. The document icon opens the user guide. Vault-wide options are under **Settings → Patches → Patch Publisher**. [Patch Publisher guide](docs/publisher-design.md) · [Chinese sample note](docs/examples/离线排版测试.md)
 

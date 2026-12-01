@@ -1,4 +1,4 @@
-import { Component, Modal, Notice, TFolder, type App, type Plugin, type TAbstractFile } from "obsidian";
+import { Component, Modal, Notice, TFolder, type App, type FileManager, type Plugin, type TAbstractFile } from "obsidian";
 import { isReferenceSource, sameImage, scanUnusedImages, type ImageCandidate } from "./scan";
 
 class ImageCleanupModal extends Modal {
@@ -21,7 +21,7 @@ class ImageCleanupModal extends Modal {
   onOpen(): void {
     this.setTitle("Review unused images");
     this.modalEl.addClass("obsidian-patch-image-cleanup-modal");
-    this.contentEl.createEl("p", { text: "Select the images to move to this vault’s .trash folder. Images used outside the vault or by plugin settings may appear here." });
+    this.contentEl.createEl("p", { text: "Select images to move to your configured trash. Images used outside the vault or by plugin settings may appear here." });
     this.status = this.contentEl.createDiv({ attr: { role: "status" } });
     const controls = this.contentEl.createDiv({ cls: "obsidian-patch-image-cleanup-controls" });
     const all = controls.createEl("label");
@@ -134,11 +134,20 @@ class ImageCleanupModal extends Modal {
     let problem = "";
     try {
       const eligible = await scanUnusedImages(this.app, () => this.guard(revision), requested);
+      // Obsidian exposes the effective trash mode at runtime. Only proceed when it confirms a recoverable destination.
+      const manager: FileManager & { getTrashOption?: () => unknown } = this.app.fileManager;
       for (const image of eligible) {
         this.guard(revision);
         if (!sameImage(image, this.app)) continue;
+        const mode = manager.getTrashOption?.();
+        if (mode !== "local" && mode !== "system") {
+          throw new Error("Choose system trash or Obsidian trash in Settings → Files and links → Deleted files, then refresh.");
+        }
         this.trashing.add(image.file);
-        try { await this.app.vault.trash(image.file, false); }
+        try {
+          const result: unknown = await manager.trashFile(image.file);
+          if (result === false) throw new Error();
+        }
         catch {
           this.trashing.delete(image.file);
           throw new Error("Could not move " + image.path + ".");
@@ -148,7 +157,7 @@ class ImageCleanupModal extends Modal {
     } catch (error) { problem = error instanceof Error ? error.message : String(error); }
     finally {
       this.busy = false;
-      const message = "Moved " + moved + " to .trash. Kept " + (requested.length - moved) + " of the selected images.";
+      const message = "Moved " + moved + " to trash. Kept " + (requested.length - moved) + " of the selected images.";
       if (this.closed) { if (moved) new Notice(message); }
       else {
         this.candidates = this.candidates.filter(image => !this.selected.has(image.path) && sameImage(image, this.app));

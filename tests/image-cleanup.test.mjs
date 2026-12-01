@@ -38,3 +38,10 @@ test("revalidation keeps resolved references and skips modified or replaced sele
   files[3] = { ...files[3] }; // Same path and timestamps, different file identity.
   assert.deepEqual((await scanUnusedImages(app, () => {}, selection)).map(x => x.path), ["five.png"]);
 });
+
+test("escaped brackets in image names and adjacent wiki links are protected independently", async () => {
+  const { app, content } = fixture(["slide[1].png", "linked.gif", "unused.png", "note.md"]);
+  content.set("note.md", String.raw`![figure](slide\[1\].png) [[missing]][[short#details|alias]]`);
+  app.metadataCache.getFirstLinkpathDest = name => name === "short" ? app.vault.getFileByPath("linked.gif") : null;
+  assert.deepEqual((await scanUnusedImages(app, () => {})).map(x => x.path), ["unused.png"]);
+});

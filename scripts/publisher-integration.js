@@ -33,9 +33,12 @@
     dropdown.selectEl.dispatchEvent(new Event('change'));
   };
   function checkSettingsLayout(platform) {
-    // Use the mounted pane's markup and Obsidian stylesheet without resizing the user's splits.
-    const panel = view.contentEl.cloneNode(true);
-    const drawer = panel.querySelector('.obsidian-patch-publisher-drawer');
+    // Exercise the mounted controls at fixed widths without resizing the user's splits.
+    const panel = view.contentEl;
+    const drawer = view.drawer;
+    const originalStyle = panel.style.cssText;
+    const marker = panel.ownerDocument.createComment('Publisher panel');
+    panel.before(marker);
     const frame = panel.querySelector('.obsidian-patch-publisher-phone-frame');
     const preview = frame.parentElement;
     panel.style.cssText = 'position:fixed;inset:0 auto auto 0;height:620px;z-index:9999;';
@@ -43,7 +46,7 @@
     try {
       for (const width of [734, 390]) {
         panel.style.width = width + 'px';
-        drawer.hidden = false;
+        view.settingsBtn.click();
         const settings = drawer.getBoundingClientRect();
         const phone = frame.getBoundingClientRect();
         const stage = preview.getBoundingClientRect();
@@ -53,12 +56,16 @@
         const hit = panel.ownerDocument.elementFromPoint(button.x + button.width / 2, button.y + button.height / 2);
         check(fits && settings.height > 200 && theme.contains(hit),
           platform + ' layout settings are visible and clickable at ' + width + ' px');
-        drawer.hidden = true;
+        view.doneBtn.click();
         const expanded = preview.getBoundingClientRect();
         check(width === 734 ? expanded.width > stage.width : expanded.height > stage.height,
           platform + ' preview reclaims the settings space at ' + width + ' px');
       }
-    } finally { panel.remove(); }
+    } finally {
+      if (!drawer.hidden) view.doneBtn.click();
+      panel.style.cssText = originalStyle;
+      marker.replaceWith(panel);
+    }
   }
   const save = async () => {
     view.saveBtn.click();

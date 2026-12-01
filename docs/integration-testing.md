@@ -60,6 +60,10 @@ CLI errors are checked even when Obsidian exits with status zero. Assertion fail
 
 A frozen Obsidian process or a non-returning native operation cannot be forcibly unwound by this runner. If no completed cleanup report arrives, the command fails and retains the lock and settings backup. Inspect the recorded run and the development window before removing that lock or restoring the backup; do not start another suite while the old one can still write. Force-killing the runner also leaves the in-app timeout responsible for cleanup.
 
+## Directory warning follow-up — 2026-12-01
+
+The follow-up to `bed687a` passed 198 unit tests, the Community production build and the release-package check. On Debian KDE with Obsidian 1.15.1, all 11 image cleanup and 48 Publisher checks passed with zero skipped groups. Cleanup blocked permanent deletion, reported a declined trash operation as kept, routed system mode through the native file manager to a fixture adapter, and recovered the local-trash PNG byte for byte. The test used a substitute adapter for the OS trash destination. Publisher exercised its settings buttons at 390 and 734 px on both platforms, checked cover cropping and exported five PNGs matching the previews with networking disabled. The original sample preview reopened beside its note. macOS and mobile were outside this run.
+
 ## Unused image review — 2026-12-01
 
 Eight native checks passed in the Debian development vault. The reviewer protected wiki embeds, URL-encoded Markdown images, Canvas file nodes and a plain-path Publisher cover. Opening a full-size preview, leaving images unchecked and cancelling preserved the files. An unreadable note blocked the move. Of three subsequently selected images, the newly linked and renamed images stayed in the vault and the remaining PNG was recovered byte-for-byte from local trash. The test used uniquely named temporary images, guarded trash calls against unrelated files and removed its own fixtures. Mobile and macOS were outside this run.

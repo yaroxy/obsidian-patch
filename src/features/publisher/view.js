@@ -154,6 +154,7 @@ export class PublisherView extends ItemView {
   changed() { this.persist(); this.updateOptions(); this.schedule(); }
   toggleSettings(open) {
     this.drawer.hidden = !open;
+    this.contentEl.toggleAttribute('data-settings-open', open);
     this.settingsBtn.toggleClass('active', open);
     this.settingsBtn.setAttribute('aria-expanded', String(open));
     (open ? this.doneBtn : this.settingsBtn).focus({ preventScroll: true });

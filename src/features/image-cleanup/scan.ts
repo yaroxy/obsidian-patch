@@ -25,7 +25,7 @@ function decodePath(text: string): string {
   return text.replace(/(?:%[\da-f]{2})+/gi, part => {
     try { return decodeURIComponent(part); } catch { return part; }
   }).replace(/\\u([\da-f]{4})/gi, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)))
-    .replace(/\\([ ()\[\]#%&!_.-])/g, "$1").replace(/&amp;/gi, "&");
+    .replace(/\\([ ()[\]#%&!_.-])/g, "$1").replace(/&amp;/gi, "&");
 }
 
 // Raw filenames also catch property values, HTML, Canvas file nodes and CSS URLs.
@@ -49,7 +49,7 @@ class ReferenceIndex {
   }
 
   protect(text: string, source: string, app: App): void {
-    for (const link of text.matchAll(/\[\[([^|#\[\]\r\n]+)(?=[|#\]])/g)) {
+    for (const link of text.matchAll(/\[\[([^|#[\]\r\n]+)(?=[|#\]])/g)) {
       const target = app.metadataCache.getFirstLinkpathDest(link[1]!.trim(), source);
       if (target) this.used.add(target);
     }
@@ -63,7 +63,7 @@ class ReferenceIndex {
     for (const match of text.matchAll(/\.([a-z0-9]+)\b/g)) {
       const lengths = this.lengths.get(match[1]!);
       if (!lengths) continue;
-      const end = match.index! + match[0].length;
+      const end = match.index + match[0].length;
       for (const length of lengths) {
         if (end < length) continue;
         const hits = this.names.get(text.slice(end - length, end));

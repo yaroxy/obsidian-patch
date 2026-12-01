@@ -260,6 +260,12 @@ The maintainer confirmed the Community Directory preview passed for `codex/revie
 
 The release workflow completed its build, tests, package checks and artifact attestations. GitHub returned HTTP 502 on the final `styles.css` upload and the workflow skipped its draft verification step. All three attachments were present in the draft. Before publication, each downloaded file matched the clean local build byte for byte and passed GitHub attestation verification against the release workflow, tag and commit. The clean local test run passed all 187 tests. [Workflow run and upload log](https://github.com/yaroxy/obsidian-patch/actions/runs/45650776206)
 
+### Publisher and image cleanup branch preview — 2026-12-01
+
+The maintainer’s screenshot shows a completed Directory preview for `codex/review-publisher-image-cleanup` at `bed687a427a2943e4aebac19c16062705d2369a1`. Source review flagged the vault trash API, two unnecessary opening-bracket escapes and one unnecessary non-null assertion. CSS review flagged three Publisher selectors using `:has()`. The dependency result is outside the screenshot. [Reviewed commit](https://github.com/yaroxy/obsidian-patch/commit/bed687a427a2943e4aebac19c16062705d2369a1)
+
+The follow-up uses the native file manager and checks that deletion will use a recoverable trash destination. It simplifies the scanner expressions and applies the cover caption and narrow drawer styles from explicit UI state. Local tests passed for the revised source. A new Directory preview is needed for the pushed follow-up. [Integration results](integration-testing.md#directory-warning-follow-up--2026-12-01)
+
 ## Before the next review
 
 1. Read the current [developer policies](https://docs.obsidian.md/community-directory/developer-policies), then compare the candidate's source and default build against the previously failing patterns above. Remote dependency updates remain outside the Community distribution.
