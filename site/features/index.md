@@ -19,6 +19,7 @@ Version 0.6.0 introduced [HTML-to-Markdown conversion](tables.md#convert-an-html
 
 | Feature | What it adds |
 | --- | --- |
+| [Review unused images](image-cleanup.md) (in development) | Inspect image thumbnails and move selected files to the configured trash. |
 | [Banners](banner.md) | Images, animations, and videos from your vault as note covers. |
 | [File and folder icons](icons.md) | Lucide icons and Simple Icons brand marks with text, brand, preset, or custom colors. |
 | [Line width](line-width.md) | Exact global width input and per-note overrides. |
@@ -29,6 +30,7 @@ Version 0.6.0 introduced [HTML-to-Markdown conversion](tables.md#convert-an-html
 
 | Feature | What it adds |
 | --- | --- |
+| [Patch Publisher](publisher.md) (in development) | Preview notes offline, copy WeChat articles and export RedNote cards as PNGs. |
 | [Mermaid diagrams](mermaid.md) | Newer diagram types and syntax with light/dark theme support. |
 | [PDF navigation](pdf-export.md) | Heading bookmarks and same-note heading links in native desktop PDF exports. |
 

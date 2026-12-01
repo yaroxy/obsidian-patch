@@ -26,6 +26,10 @@ Patches 0.7.0 uses the desktop Git executable to read a note’s committed conte
 
 Opening the cover picker lists vault files and filters by media extension. GitHub folder completion lists local folder paths as you type in that setting. Iconize import reads that plugin’s settings inside the vault configuration directory. These operations keep paths and files on the device.
 
+## Publishing and image cleanup (in development)
+
+Patch Publisher renders the current note or selection on your device. It reads vault attachments and substitutes placeholders for external images. Copy writes to the clipboard and file export writes to the vault. The image cleanup command scans supported vault files and open text buffers for references, shows the candidates and rechecks the items you select. [Patch Publisher](features/publisher.md) · [Review unused images](features/image-cleanup.md)
+
 ## This documentation site
 
 The documentation uses a local search index in your browser. No analytics or external search service is configured. External links open their respective services.

@@ -33,6 +33,25 @@ github: true
 
 This enables compatibility feedback. It does not publish or upload the note. You can opt in entire folders through **Callouts → GitHub folders** instead.
 
+## Publishing properties (in development)
+
+All publishing properties are optional. In the Properties editor, enter an image as `[[assets/cover.png]]`. In YAML source, quote the wikilink to keep it as text. **Save layout to note** writes the settings for the current platform. [Patch Publisher guide](../features/publisher.md)
+
+| Property | Example value | Used for |
+| --- | --- | --- |
+| `patch-publisher-title` | `A walk by the river` | Publishing title. Defaults to a leading H1, then the filename. |
+| `patch-publisher-author` | `R. Lin` | Public byline. |
+| `patch-publisher-date` | `"2026-12-01"` | RedNote cover date. |
+| `patch-publisher-excerpt` | `Three stops on the riverbank` | RedNote cover summary and WeChat HTML description. |
+| `patch-publisher-cover` | `"[[assets/cover.png]]"` | Vault image for the cover. |
+| `patch-publisher-wechat-images` | `['[[assets/first.png]]', '[[assets/second.png]]']` | Ordered images for the WeChat image-post layout. |
+| `patch-publisher-wechat-theme` | `serif` | WeChat article theme. |
+| `patch-publisher-wechat-color` | `teal` or `"#136947"` | WeChat accent color. |
+| `patch-publisher-rednote-theme` | `simple-white` | RedNote card theme. |
+| `patch-publisher-rednote-ratio` | `"3:4"`, `"3:5"` or `"9:16"` | Card width to height. |
+| `patch-publisher-rednote-cover-mode` | `adaptive`, `mixed`, `full-bleed` or `none` | Cover layout. The `none` value makes a text cover. |
+| `patch-publisher-rednote-cover-crop` | `1x 49% 100%` | Zoom, horizontal position and vertical position, saved as a single text value. |
+
 ## Related syntax
 
 `patch-mermaid` is a code-block language, not a note property. See [Mermaid diagrams](../features/mermaid.md) for a complete example.

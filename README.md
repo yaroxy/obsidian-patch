@@ -26,9 +26,9 @@ On desktop, dragging the window with Line Width enabled now avoids repeated chec
 
 ## In development
 
-Run **Patches: Review unused images** to see local thumbnails and vault paths. Click a thumbnail to inspect it at full size. All images start unchecked. **Move to trash** rechecks your selection and uses the system or Obsidian trash configured under **Settings → Files and links → Deleted files**. If you chose permanent deletion, the command keeps the images. [Image cleanup details](docs/image-cleanup.md)
+Run **Patches: Review unused images** to see local thumbnails and vault paths. Click a thumbnail to inspect it at full size. All images start unchecked. **Move to trash** rechecks your selection and uses the system or Obsidian trash configured under **Settings → Files and links → Deleted files**. If you chose permanent deletion, the command keeps the images. [Image cleanup guide](site/features/image-cleanup.md)
 
-Open a Markdown note and run **Patches: Open Patch Publisher**. WeChat offers eight article themes, preset or custom accent colors, section heading styles, rich-text copy and standalone HTML. RedNote offers 17 card themes and numbered 1080 px-wide PNGs. Open **Layout settings → Cover** to edit the title, author, date and summary, then drag and zoom the cover photo in the preview. Both platforms work offline with local images, including property wikilinks. The document icon opens the user guide. Vault-wide options are under **Settings → Patches → Patch Publisher**. [Patch Publisher guide](docs/publisher-design.md) · [Chinese sample note](docs/examples/离线排版测试.md)
+Open a Markdown note and run **Patches: Open Patch Publisher**. WeChat offers eight article themes, preset or custom accent colors, section heading styles, rich-text copy and standalone HTML. RedNote offers 17 card themes and numbered 1080 px-wide PNGs. Open **Layout settings → Cover** to edit the title, author, date and summary, then drag and zoom the cover photo in the preview. Both platforms work offline with local images, including property wikilinks. The document icon opens the user guide. Vault-wide options are under **Settings → Patches → Patch Publisher**. [Patch Publisher guide](site/features/publisher.md) · [Chinese sample note](docs/examples/离线排版测试.md) · [Sample image](docs/examples/河岸路线.png)
 
 ## Features
 
@@ -127,6 +127,8 @@ npm run check:release
 Official release testing covers the pinned version. Other versions can change diagram syntax, layout, or ELK compatibility. Before using the build in your own notes, run `node scripts/test-mermaid.mjs /absolute/path/to/dev-vault` in a [prepared development vault](docs/integration-testing.md) and try your own diagrams. **Settings → Patches → Patch Mermaid** shows the version actually bundled.
 
 ## Acknowledgments
+
+**Patch Publisher** adapts article themes, Markdown rendering, RedNote card layouts, cover cropping and the phone preview from **Obsidian WeChat Converter** by 林小卫 (DavidLam). The source and distributed plugin include the upstream MIT copyright and license notice. [Original project](https://github.com/DavidLam-oss/obsidian-wechat-converter) · [License at the adapted revision](https://github.com/DavidLam-oss/obsidian-wechat-converter/blob/317a083e22b1fc5b35a0105f44fa0ad19bc945ac/LICENSE) · [Included notice](THIRD-PARTY-NOTICES.md#obsidian-wechat-converter)
 
 **Line Width** was inspired by Mugisho Mugisho’s Editor Width Slider. Patches implements its own per-pane width and desktop workspace minimum. **Patch Icons** was inspired by Florian Woelki’s Iconize. Its importer reads Iconize settings and follows its icon-name conversion convention. [Editor Width Slider (MIT)](https://github.com/MugishoMp/obsidian-editor-width-slider/blob/master/LICENSE) · [Iconize (MIT)](https://github.com/FlorianWoelki/obsidian-iconize/blob/main/LICENSE) · [Included notices](THIRD-PARTY-NOTICES.md)
 

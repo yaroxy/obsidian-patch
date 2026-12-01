@@ -30,12 +30,14 @@ export default defineConfig({
         { text: 'Banners', link: '/features/banner' },
         { text: 'File & folder icons', link: '/features/icons' },
         { text: 'Line width', link: '/features/line-width' },
+        { text: 'Review unused images', link: '/features/image-cleanup' },
         { text: 'Active line', link: '/features/active-line' },
         { text: 'Heading levels', link: '/features/heading-levels' },
       ] },
       { text: 'Render & share', items: [
         { text: 'Mermaid diagrams', link: '/features/mermaid' },
         { text: 'PDF navigation', link: '/features/pdf-export' },
+        { text: 'Patch Publisher', link: '/features/publisher' },
       ] },
       { text: 'Reference & help', items: [
         { text: 'Note properties', link: '/reference/properties' },
