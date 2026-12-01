@@ -270,6 +270,12 @@ The follow-up uses the native file manager and checks that deletion will use a r
 
 The maintainer confirmed that **Review branch** passed for `codex/review-publisher-image-cleanup` at `a963bab16f72af0a049b1db75dd417a803c192e9`. The preview covered the offline Publisher, image cleanup, the December 1 warning fixes and upstream attribution. The 0.10.0 packaging commit requires its own branch preview before tagging. [Reviewed commit](https://github.com/yaroxy/obsidian-patch/commit/a963bab16f72af0a049b1db75dd417a803c192e9)
 
+### 0.10.0 release candidate approved and GitHub draft verified — 2026-12-02
+
+The maintainer confirmed that the Community Directory branch preview passed for `codex/review-publisher-image-cleanup` at `0ea6b5de8daa30771b6a2e774dedf07442c88376`. Community `main` fast-forwarded to this commit and tag `0.10.0` points to it. [Reviewed commit](https://github.com/yaroxy/obsidian-patch/commit/0ea6b5de8daa30771b6a2e774dedf07442c88376)
+
+The tag-dispatched workflow built, tested and attested all three Community files and created the unpublished GitHub draft `Patches 0.10.0` (release ID `465058493`). The draft notes matched the 0.10.0 changelog. Each downloaded attachment matched the tested local candidate byte for byte and passed GitHub attestation verification for the tag, source commit and release workflow. [Release workflow](https://github.com/yaroxy/obsidian-patch/actions/runs/46691591263)
+
 ## Before the next review
 
 1. Read the current [developer policies](https://docs.obsidian.md/community-directory/developer-policies), then compare the candidate's source and default build against the previously failing patterns above. Remote dependency updates remain outside the Community distribution.
