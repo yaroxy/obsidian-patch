@@ -16,6 +16,7 @@ node scripts/test-navigation.mjs /path/to/dev-vault
 node scripts/test-icons.mjs /path/to/dev-vault
 node scripts/test-git-diff.mjs /path/to/dev-vault
 OBSIDIAN_CLI=/opt/Obsidian/obsidian-cli node scripts/test-publisher.mjs /path/to/dev-vault
+OBSIDIAN_CLI=/opt/Obsidian/obsidian-cli node scripts/test-image-cleanup.mjs /path/to/dev-vault
 node scripts/test-banner.mjs /path/to/dev-vault --skip-playback
 node scripts/test-runner-recovery.mjs /path/to/dev-vault
 ```
@@ -58,6 +59,10 @@ Each output directory contains:
 CLI errors are checked even when Obsidian exits with status zero. Assertion failures and cleanup failures both make the command fail; a cleanup error does not overwrite the original assertion. `SIGINT` and `SIGTERM` request cancellation and wait for the same cleanup path. The in-app timeout interrupts the suite's next cancellable wait or checkpoint.
 
 A frozen Obsidian process or a non-returning native operation cannot be forcibly unwound by this runner. If no completed cleanup report arrives, the command fails and retains the lock and settings backup. Inspect the recorded run and the development window before removing that lock or restoring the backup; do not start another suite while the old one can still write. Force-killing the runner also leaves the in-app timeout responsible for cleanup.
+
+## Unused image review — 2026-12-01
+
+Eight native checks passed in the Debian development vault. The reviewer protected wiki embeds, URL-encoded Markdown images, Canvas file nodes and a plain-path Publisher cover. Opening a full-size preview, leaving images unchecked and cancelling preserved the files. An unreadable note blocked the move. Of three subsequently selected images, the newly linked and renamed images stayed in the vault and the remaining PNG was recovered byte-for-byte from local trash. The test used uniquely named temporary images, guarded trash calls against unrelated files and removed its own fixtures. Mobile and macOS were outside this run.
 
 ## Patch Publisher — 2026-12-01
 

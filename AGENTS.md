@@ -14,6 +14,7 @@ Before changing a feature's behavior, read its design document:
 - Math parsing or formatting: `docs/math-format-design.md`.
 - Heading labels or PDF navigation: `docs/heading-and-pdf-design.md`.
 - Patch Publisher live preview, clipboard and image export: `docs/publisher-design.md`.
+- Unused image review and selective trash: `docs/image-cleanup.md`.
 
 Use current source and configuration for implementation status and versions. Treat dated verification records as historical evidence.
 

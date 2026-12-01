@@ -1,4 +1,5 @@
 import { registerPatchPublisher, type PublisherController } from "./features/publisher";
+import { registerImageCleanup } from "./features/image-cleanup";
 import { registerNoteDiff } from "./features/git-diff/view";
 import { renderFontSetting } from "./ui/font-setting";
 import type { IconChoice } from "./features/icons/picker";
@@ -116,6 +117,7 @@ export default class PatchesPlugin extends Plugin {
     this.applyHeadingLevels = registerHeadingLevels(this, this.settings.headingLevels);
     this.applyHeadingNumbering = registerHeadingNumbering(this, this.settings.headingNumbering);
     this.publisher = registerPatchPublisher(this);
+    registerImageCleanup(this);
     registerPdfExport(this, () => this.settings.pdfExport);
     this.applyBanner = registerBanner(this, this.settings.banner);
     registerTables(this);

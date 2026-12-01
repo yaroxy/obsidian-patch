@@ -1822,3 +1822,15 @@ body .callout[data-callout].obsidian-patch-callout-type-color {
   .obsidian-patch-publisher-panel .obsidian-patch-publisher-preview-header { padding: 8px 10px; }
   .obsidian-patch-publisher-panel .obsidian-patch-publisher-preview-wrapper { padding: 12px; }
 }
+.obsidian-patch-image-cleanup-modal { width: min(660px, 95vw); }
+.obsidian-patch-image-cleanup-modal .modal-content { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.obsidian-patch-image-cleanup-modal p { margin: 0; color: var(--text-muted); }
+.obsidian-patch-image-cleanup-controls, .obsidian-patch-image-cleanup-controls label { display: flex; align-items: center; gap: 8px; }
+.obsidian-patch-image-cleanup-controls { justify-content: space-between; }
+.obsidian-patch-image-cleanup-list { overflow-y: auto; max-height: 52vh; min-height: 0; }
+.obsidian-patch-image-cleanup-row { display: grid; grid-template-columns: auto 64px minmax(0, 1fr); align-items: center; gap: 12px; padding: 8px 4px; border-top: 1px solid var(--background-modifier-border); cursor: pointer; }
+.obsidian-patch-image-cleanup-row img { width: 64px; height: 54px; object-fit: contain; background: var(--background-secondary); border-radius: var(--radius-s); }
+.obsidian-patch-image-cleanup-row strong, .obsidian-patch-image-cleanup-row small { display: block; overflow-wrap: anywhere; }
+.obsidian-patch-image-cleanup-row small { color: var(--text-muted); }
+.obsidian-patch-image-cleanup-thumbnail { height: auto; padding: 0; overflow: hidden; }
+.obsidian-patch-image-cleanup-full { display: block; max-height: 70vh; max-width: 100%; object-fit: contain; margin-inline: auto; }

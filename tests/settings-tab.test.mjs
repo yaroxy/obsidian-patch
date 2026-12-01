@@ -42,6 +42,7 @@ async function loadTab(remote) {
           export const registerNoteDiff = () => {}, registerPdfExport = () => {}, registerBanner = () => {}, registerTables = () => {}, registerMathFormat = () => {};
           export const renderFontSetting = () => {}, resolveAppearance = value => value, registerAppearance = () => {}, parseAppearanceSettings = x => x ?? {tableCodeFont:"", calloutTypes:{}};
           export const registerPatchPublisher = () => {};
+          export const registerImageCleanup = () => {};
           export class CalloutAppearanceModal {}
           export class GitHubFolderSuggest {}
           export const registerCallouts = () => {}, registerIcons = () => {}, registerLineWidth = () => {};` };
