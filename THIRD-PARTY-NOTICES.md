@@ -27,3 +27,29 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Line Width credits Mugisho Mugisho’s Editor Width Slider as an inspiration. Patches implements its own per-pane width, note property and desktop workspace minimum. [Upstream license](https://github.com/MugishoMp/obsidian-editor-width-slider/blob/master/LICENSE)
+
+## Obsidian WeChat Converter
+
+Patch Publisher adapts the article themes, Markdown rendering rules, card layout, cover image pan and zoom gestures, and phone frame from [Obsidian WeChat Converter at 317a083](https://github.com/DavidLam-oss/obsidian-wechat-converter/tree/317a083e22b1fc5b35a0105f44fa0ad19bc945ac). The license is included in the distributed JavaScript.
+
+MIT License
+
+Copyright (c) 2026 林小卫 (DavidLam)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

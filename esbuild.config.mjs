@@ -54,6 +54,7 @@ const context = await esbuild.context({
   entryPoints: ["src/main.ts"],
   bundle: true,
   define: {
+    PACKAGE_VERSION: JSON.stringify(require("mathjax-full/package.json").version),
     __BUNDLED_MERMAID_VERSION__: JSON.stringify(require("mermaid/package.json").version),
     __MERMAID_ICON_PACKS__: JSON.stringify(mermaidIconPacks),
   },
@@ -71,7 +72,8 @@ const context = await esbuild.context({
     "@lezer/common",
     "@lezer/highlight",
     "@lezer/lr",
-    ...builtinModules,
+    // Let PostCSS resolve its browser replacements, including on Obsidian Mobile.
+    ...builtinModules.filter(name => !["fs", "path", "url"].includes(name)),
   ],
   format: "cjs",
   logLevel: "info",

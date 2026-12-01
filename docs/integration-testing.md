@@ -15,6 +15,7 @@ node scripts/test-mermaid.mjs /path/to/dev-vault
 node scripts/test-navigation.mjs /path/to/dev-vault
 node scripts/test-icons.mjs /path/to/dev-vault
 node scripts/test-git-diff.mjs /path/to/dev-vault
+OBSIDIAN_CLI=/opt/Obsidian/obsidian-cli node scripts/test-publisher.mjs /path/to/dev-vault
 node scripts/test-banner.mjs /path/to/dev-vault --skip-playback
 node scripts/test-runner-recovery.mjs /path/to/dev-vault
 ```
@@ -37,6 +38,7 @@ On `main`, the Mermaid suite first opens a TreeView note with both optional icon
 - Banner needs `ffmpeg` and `gif2webp` on PATH. Its image, portrait, GIF, animated WebP, MP4 and WebM samples are generated inside its fixture directory; a vault-root `banner.png` is no longer needed.
 - Navigation needs `python3` with `pypdf` and `pdfplumber`. Set `PDF_PYTHON` to a Python environment with those packages. PDF verification is required and is not silently skipped.
 - Icons verifies the combined icon/color picker using cached fixtures. Add `PATCHES_TEST_ICONS_REMOTE=1` to require a live Simple Icons download, matching upstream brand-color metadata, and cached-color rendering after reload. The native OS context menu itself is not automated; registered menu handlers open the real picker.
+- Patch Publisher checks the live editor, offline article and image-post rendering, RedNote paging, clipboard and exported files. It restores test preferences and recognized clipboard formats and removes its exports. On Debian, open **Obsidian (Patches Dev)** first.
 - The optional second positional argument chooses an output directory. Otherwise each run gets a unique temporary directory, printed as `Results: …`.
 - A per-vault lock prevents concurrent suites from overwriting one another's fixtures and settings. Run suites sequentially.
 
@@ -56,6 +58,38 @@ Each output directory contains:
 CLI errors are checked even when Obsidian exits with status zero. Assertion failures and cleanup failures both make the command fail; a cleanup error does not overwrite the original assertion. `SIGINT` and `SIGTERM` request cancellation and wait for the same cleanup path. The in-app timeout interrupts the suite's next cancellable wait or checkpoint.
 
 A frozen Obsidian process or a non-returning native operation cannot be forcibly unwound by this runner. If no completed cleanup report arrives, the command fails and retains the lock and settings backup. Inspect the recorded run and the development window before removing that lock or restoring the backup; do not start another suite while the old one can still write. Force-killing the runner also leaves the in-app timeout responsible for cleanup.
+
+## Patch Publisher — 2026-12-01
+
+The RedNote crop property fix passed 198 unit tests and all 48 native Publisher checks on Debian. The development vault opened an existing numeric crop `[1,49,100]`. Saving the layout produced the editable Text property `1x 49% 100%`, with no type warning in Live Preview. The cover PNG matched its original bytes after rereading the property. Resetting the crop and saving removed the property. The native run recorded zero HTTP(S) requests.
+
+The WeChat styling and RedNote cover-text update passed 198 unit tests and all 45 native Publisher checks on Debian KDE. The suite verified the custom accent in the live preview, native clipboard and saved HTML, a badge heading, paragraph spacing controls and left alignment. The WeChat image-post test compared the embedded bytes with a full-path wikilink attachment distinct from the first body image. The RedNote run edited cover metadata, read standard fields only on explicit refill and checked that saving the layout wrote the date, author and a full-path image wikilink. Five exported PNGs matched their previews and the run made zero HTTP(S) requests. macOS was outside this run.
+
+After moving the narrow-pane settings and adding cover cropping, all 196 unit tests and 35 native Publisher checks passed on Debian KDE. Both platform previews reclaimed their full pane when settings closed. At 390 px, settings occupied the pane, and at 734 px, settings appeared beside the preview. The RedNote cover received pointer input, dragging and zooming changed its PNG, resetting reproduced the original bytes, and all five exported PNGs matched their previews. Saving the layout persisted the crop in the note. The native suite ran offline with zero HTTP(S) requests. A separate check opened the bundled guide from the Patches settings page and verified its export folder and WeChat CSS rows. macOS and physical touchscreen gestures were outside this run.
+
+The settings layout was also checked in the running development vault using the WeChat and RedNote sample previews. At pane widths of 734 px and 390 px, the theme buttons received pointer hits, the phone and settings occupied separate areas, and closing settings returned the space to the preview. In the open desktop split the phone went from overlapping settings by 143 px to leaving a 58 px gap. This follow-up covered desktop layout at both widths.
+
+The Patches Community development build passed 194 unit tests and all 22 native Publisher checks on Debian KDE with Obsidian’s network disabled. Both platform previews, editor updates, selected passages, local CSS, the native clipboard and file exports worked without any HTTP(S) requests. The WeChat HTML embedded the local image and SVG formula. Three manual breaks produced a RedNote cover and four body cards. Every exported 1080 × 1800 PNG matched the bytes of its corresponding preview. Mobile, printing and pasting into the live platform editors were outside this integration run.
+
+## Platform-specific social layouts — prototype, 2026-12-01
+
+The Community build passed all 222 unit tests and 20 native social-export checks on Debian KDE. Switching WeChat from phone to article width kept the clipboard HTML and the saved document identical. Zhihu preserved its article structure and images. For Xiaohongshu, the suite paged through six cards and compared each saved PNG byte for byte with its on-screen page. Changing themes preserved the selected page. Clearing the editor disabled PNG export, and restoring the text regenerated the cover.
+
+The Chinese sample note displayed a 390 px WeChat article and a 690.5 px Zhihu article in the same desktop split. Both displayed the local route map with its caption. Xiaohongshu produced a cover and three body pages. The 墨印 cover broke the headline after the comma. Native reports and sample screenshots are under `dist/validation/social-redesign/`. The test covered local clipboard writes and export on desktop. Pasting into the live platforms, mobile behavior and other operating systems were outside this run.
+
+## Live social preview and export themes — prototype, 2026-12-01
+
+The Community development build passed 211 unit tests and 17 native social-export checks on Debian KDE. In the split view, rapid unsaved edits refreshed the article while the editor retained keyboard focus. The pane followed note switches and Reading View file changes. A native probe found that Obsidian can announce the next note before its editor receives the file contents. The final build picks up that later editor update.
+
+Per-platform themes survived closing and reopening the pane. The system clipboard and the saved WeChat and Zhihu HTML contained the selected heading style and local image bytes. Switching theme or editing the title regenerated the Xiaohongshu cards. The native run compared the first saved PNG byte for byte with the latest preview and checked numbering, dimensions and local-image pixels for the five-page export. Closing the pane during an image read discarded its result. Reports and screenshots are in `dist/validation/social-live-themes/`. Publishing-site paste, mobile and other desktop platforms were outside this run.
+
+## Offline social previews and Xiaohongshu cards — prototype, 2026-12-01
+
+The working tree passed all 210 unit tests, the production build and `git diff --check`. The first sandboxed unit run could not spawn Git for two existing temporary-repository tests; the complete rerun with that operation permitted passed. No new runtime dependency was added for social export.
+
+On Debian KDE in **Obsidian (Patches Dev)**, all 11 social-export integration checks passed. The real clipboard carried HTML and plain text for WeChat/Zhihu and plain text for Xiaohongshu, including correct HTML-source and plain-text actions. Local PNG bytes decoded in the preview; remote images and escaped raw HTML did not become active resource elements. A long Chinese article generated five 1080 × 1440 cards, and the saved PNG count, dimensions, numbering and local-image pixels matched the previews. Visual inspection confirmed the article layout and the correction for Chinese paragraphs containing ASCII spaces. Reading View used saved Markdown, source mode included current edits, and closing during an image read left no stale modal.
+
+The suite restored settings, clipboard, modal size and the active tab, removed its generated export folder and retained the development build and fixture note. Reports, screenshots, two sample PNGs and the unit-test log are under ignored `dist/validation/social-export-2026-12-01/`. The earlier harness syntax error and escaped-HTML assertion were corrected before the successful run. Actual publishing-site paste, platform acceptance of embedded images, mobile and other desktop systems were not tested. Math and Mermaid export remain source text by design.
 
 ## 0.9.0 Community release candidate — 2026-11-25
 

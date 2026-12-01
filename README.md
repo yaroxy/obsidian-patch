@@ -24,6 +24,10 @@ Use **Settings → Patches → Editor → Heading numbering → This note…** t
 
 On desktop, dragging the window with Line Width enabled now avoids repeated checks of the same minimum size. The central workspace keeps its 500 px minimum as the sidebars narrow. [Window sizing guide](https://yaroxy.github.io/obsidian-patch/features/line-width.html#desktop-window-width) · [0.9.0 release notes and downloads](https://github.com/yaroxy/obsidian-patch/releases/tag/0.9.0)
 
+## In development
+
+Open a Markdown note and run **Patches: Open Patch Publisher**. WeChat offers eight article themes, preset or custom accent colors, section heading styles, rich-text copy and standalone HTML. RedNote offers 17 card themes and numbered 1080 px-wide PNGs. Open **Layout settings → Cover** to edit the title, author, date and summary, then drag and zoom the cover photo in the preview. Both platforms work offline with local images, including property wikilinks. The document icon opens the user guide. Vault-wide options are under **Settings → Patches → Patch Publisher**. [Patch Publisher guide](docs/publisher-design.md) · [Chinese sample note](docs/examples/离线排版测试.md)
+
 ## Features
 
 Find appearance and editing options under **Settings → Patches**, and Git commands in the desktop command palette.

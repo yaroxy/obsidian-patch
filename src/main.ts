@@ -1,3 +1,4 @@
+import { registerPatchPublisher, type PublisherController } from "./features/publisher";
 import { registerNoteDiff } from "./features/git-diff/view";
 import { renderFontSetting } from "./ui/font-setting";
 import type { IconChoice } from "./features/icons/picker";
@@ -76,6 +77,7 @@ export default class PatchesPlugin extends Plugin {
   settings: PatchesSettings = parseSettings(null);
   mermaid?: PatchMermaidController;
   icons?: PatchIconsController;
+  publisher!: PublisherController;
   private resolvedAppearance = this.settings.appearance;
   private applyAppearance?: (settings: AppearanceSettings) => void;
   private applyCalloutCode?: (enabled: boolean) => void;
@@ -113,6 +115,7 @@ export default class PatchesPlugin extends Plugin {
     this.applyActiveLine = registerActiveLine(this, this.settings.activeLine);
     this.applyHeadingLevels = registerHeadingLevels(this, this.settings.headingLevels);
     this.applyHeadingNumbering = registerHeadingNumbering(this, this.settings.headingNumbering);
+    this.publisher = registerPatchPublisher(this);
     registerPdfExport(this, () => this.settings.pdfExport);
     this.applyBanner = registerBanner(this, this.settings.banner);
     registerTables(this);
@@ -249,6 +252,7 @@ class PatchesSettingTab extends PluginSettingTab {
     }
     const groups: SettingDefinitionGroup[] = [
       { type: "group", heading: "Patch Mermaid", items: this.mermaidDefinitions() },
+      { type: "group", heading: "Patch Publisher", items: this.publisherDefinitions() },
       { type: "group", heading: "Patch Banner", items: this.bannerDefinitions() },
       { type: "group", heading: "Patch Icons", items: this.iconDefinitions() },
       { type: "group", heading: "HTML Tables", items: [{
@@ -264,6 +268,24 @@ class PatchesSettingTab extends PluginSettingTab {
       { type: "group", heading: "PDF Export", items: this.pdfDefinitions() },
     ];
     return groups.sort((a, b) => (a.heading ?? "").localeCompare(b.heading ?? "", "en"));
+  }
+
+  private publisherDefinitions(): SettingDefinition[] {
+    const publisher = this.plugin.publisher;
+    return [
+      { name: "User guide", desc: "Offline instructions for WeChat articles, RedNote covers, page breaks and note properties.",
+        render: setting => { setting.addExtraButton(button => button.setIcon("file-text").setTooltip("Open user guide")
+          .onClick(() => publisher.openGuide())); } },
+      { name: "Export folder", desc: "Vault-relative folder for HTML and PNG files. Leave empty to save beside the note.",
+        render: setting => { setting.addText(text => text.setPlaceholder("Next to the note").setValue(publisher.preferences.folder)
+          .onChange(value => publisher.setPreference("folder", value.trim()))); } },
+      { name: "WeChat stylesheet", desc: "Path to a CSS file or a Markdown note containing a CSS code block in this vault.",
+        render: setting => { setting.addText(text => text.setPlaceholder("Styles/article.css").setValue(publisher.preferences.cssPath)
+          .onChange(value => publisher.setPreference("cssPath", value.trim()))); } },
+      { name: "WeChat custom CSS", desc: "Apply local CSS to the WeChat preview, clipboard and HTML export.",
+        render: setting => { setting.addTextArea(text => text.setPlaceholder("h2 { color: #275b49 !important; }").setValue(publisher.preferences.css)
+          .onChange(value => publisher.setPreference("css", value))); } },
+    ];
   }
 
   private mermaidDefinitions(): SettingDefinition[] {

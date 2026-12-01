@@ -4,6 +4,7 @@ Open Obsidian’s command palette and search for **Patches:**. Context-sensitive
 
 | Command | When to use it |
 | --- | --- |
+| **Open Patch Publisher** (in development) | Live offline preview for WeChat articles and RedNote cards. Choose a theme, copy or export HTML and PNGs. Open it from the editor context menu to preview a selection. |
 | **Insert HTML table** | Create a table with the visual editor. |
 | **Edit HTML table** | Edit the HTML table at the cursor. |
 | **Convert Markdown tables to HTML** | Convert the table at the cursor or a selection of complete tables. |

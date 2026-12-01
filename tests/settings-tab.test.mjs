@@ -41,6 +41,7 @@ async function loadTab(remote) {
           export const registerPatchMermaid = () => {}, registerCalloutCode = () => {}, registerActiveLine = () => {}, registerHeadingLevels = () => {};
           export const registerNoteDiff = () => {}, registerPdfExport = () => {}, registerBanner = () => {}, registerTables = () => {}, registerMathFormat = () => {};
           export const renderFontSetting = () => {}, resolveAppearance = value => value, registerAppearance = () => {}, parseAppearanceSettings = x => x ?? {tableCodeFont:"", calloutTypes:{}};
+          export const registerPatchPublisher = () => {};
           export class CalloutAppearanceModal {}
           export class GitHubFolderSuggest {}
           export const registerCallouts = () => {}, registerIcons = () => {}, registerLineWidth = () => {};` };
@@ -84,7 +85,7 @@ function row() {
     },
   });
   const r = { controls: {}, descEl: element(), setDesc(value) { this.description = value; return this; } };
-  for (const type of ["Toggle", "Slider", "ExtraButton", "Dropdown", "Text", "Button"]) {
+  for (const type of ["Toggle", "Slider", "ExtraButton", "Dropdown", "Text", "TextArea", "Button"]) {
     r[`add${type}`] = (callback) => {
       const c = { options: {}, inputEl: { events: {}, toggleClass() {}, addEventListener(event, callback) { this.events[event] = callback; } } };
       for (const name of ["setValue", "setTooltip", "setIcon", "setPlaceholder", "setButtonText", "setDisabled"]) {
@@ -134,8 +135,8 @@ test("settings registration exposes every community row for search without DOM o
   p.icons = new Proxy({}, { get() { assert.fail("Search indexing accessed the icon controller"); } });
   const tab = new CommunityTab(p);
   const groups = tab.getSettingDefinitions();
-  assert.deepEqual(groups.map(x => x.heading), ["Callouts", "Editor", "HTML Tables", "Line Width", "Math Format", "Patch Banner", "Patch Icons", "Patch Mermaid", "PDF Export"]);
-  assert.equal(groups.flatMap(x => x.items).length, 28);
+  assert.deepEqual(groups.map(x => x.heading), ["Callouts", "Editor", "HTML Tables", "Line Width", "Math Format", "Patch Banner", "Patch Icons", "Patch Mermaid", "Patch Publisher", "PDF Export"]);
+  assert.equal(groups.flatMap(x => x.items).length, 32);
   assert.ok(find(tab, "Editor", "Heading numbering"));
   assert.ok(find(tab, "Patch Mermaid", "Logos diagram icons"));
   assert.equal(find(tab, "Callouts", "Type picker font"), undefined);
@@ -146,6 +147,31 @@ test("settings registration exposes every community row for search without DOM o
   const version = row();
   find(tab, "Patch Mermaid", "Mermaid version").render(version);
   assert.deepEqual(version.controls, {});
+});
+
+test("Publisher settings open the guide and store vault export and WeChat CSS preferences", () => {
+  const p = plugin(), tab = new CommunityTab(p);
+  p.publisher = {
+    preferences: { folder: "Articles", cssPath: "", css: "" },
+    openGuide: () => p.calls.push("guide"),
+    setPreference: (key, value) => { p.publisher.preferences[key] = value; },
+  };
+  const render = name => {
+    const setting = row();
+    find(tab, "Patch Publisher", name).render(setting);
+    return setting.controls;
+  };
+  const guide = render("User guide").ExtraButton;
+  assert.equal(guide.icon, "file-text");
+  assert.equal(guide.tooltip, "Open user guide");
+  guide.click();
+  assert.deepEqual(p.calls, ["guide"]);
+  const folder = render("Export folder").Text;
+  assert.equal(folder.value, "Articles");
+  folder.change("  Cards  ");
+  render("WeChat stylesheet").Text.change("  Styles/article.css ");
+  render("WeChat custom CSS").TextArea.change("h2 { color: navy; }");
+  assert.deepEqual(p.publisher.preferences, { folder: "Cards", cssPath: "Styles/article.css", css: "h2 { color: navy; }" });
 });
 
 test("declarative controls retain feature setters and slider reset behavior", async () => {
