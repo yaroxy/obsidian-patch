@@ -142,6 +142,8 @@ The installable package consists of `main.js`, `manifest.json`, and `styles.css`
 
 Review the title, installation instructions, supported Obsidian version, tested platforms, and attachment versions before publishing. Use the pre-release option when distributing a preview. Publish a regular release when it is ready for the intended release channel, then update the README download instructions to point to it.
 
+For 0.10.0, the [English forum draft](forum-publisher-image-cleanup.md) includes a copyable RedNote page break, image cleanup instructions and the upstream rendering credit.
+
 For 0.9.0, see the [prepared forum reply about per-note numbering](forum-per-note-numbering.md). It includes the starting-number example, a settings screenshot and the release link.
 
 For 0.8.0, see the [prepared forum reply about heading numbers](forum-heading-numbering.md) in the [existing Patches discussion](https://forum.obsidian.md/t/patches-focused-fixes-and-enhancements-for-everyday-obsidian-use/121923). It includes a sample note and a screenshot pinned to its source commit.

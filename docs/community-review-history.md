@@ -266,6 +266,10 @@ The maintainer’s screenshot shows a completed Directory preview for `codex/rev
 
 The follow-up uses the native file manager and checks that deletion will use a recoverable trash destination. It simplifies the scanner expressions and applies the cover caption and narrow drawer styles from explicit UI state. Local tests passed for the revised source. A new Directory preview is needed for the pushed follow-up. [Integration results](integration-testing.md#directory-warning-follow-up--2026-12-01)
 
+### 0.10.0 feature preview — maintainer-confirmed pass, 2026-12-02
+
+The maintainer confirmed that **Review branch** passed for `codex/review-publisher-image-cleanup` at `a963bab16f72af0a049b1db75dd417a803c192e9`. The preview covered the offline Publisher, image cleanup, the December 1 warning fixes and upstream attribution. The 0.10.0 packaging commit requires its own branch preview before tagging. [Reviewed commit](https://github.com/yaroxy/obsidian-patch/commit/a963bab16f72af0a049b1db75dd417a803c192e9)
+
 ## Before the next review
 
 1. Read the current [developer policies](https://docs.obsidian.md/community-directory/developer-policies), then compare the candidate's source and default build against the previously failing patterns above. Remote dependency updates remain outside the Community distribution.

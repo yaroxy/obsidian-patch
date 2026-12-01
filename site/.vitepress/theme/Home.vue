@@ -59,10 +59,12 @@ const groups = [
       </div>
     </section>
     <section class="patches-start">
-      <div><p class="patches-eyebrow">START WITH ONE SMALL CHANGE</p><h2>A little more room to think.</h2><p>Give one note a wider reading column with a property. The other notes keep their own width.</p><a :href="withBase('/features/line-width.html')">Try per-note line width →</a></div>
-      <div class="patches-code"><div>NOTE PROPERTIES <span>YAML</span></div><pre><code>---
-<span>patch-line-width:</span> 1100
----</code></pre><p>Enable Readable line length in Obsidian’s editor settings first.</p></div>
+      <div><h2>Start a new RedNote card.</h2><p>In the 0.10.0 release candidate, put a page break between two paragraphs, then open Patch Publisher to preview the cards.</p><a :href="withBase('/features/publisher.html#export-rednote-cards')">Try the publishing example →</a></div>
+      <div class="patches-code"><div>REDNOTE PAGE BREAK <span>Markdown</span></div><pre><code>The morning market opens at eight.
+
+<span>&lt;!-- card:break --&gt;</span>
+
+Cross the bridge for a view of the river.</code></pre></div>
     </section>
   </div>
 </template>

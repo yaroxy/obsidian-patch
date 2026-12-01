@@ -16,6 +16,12 @@ Edit tables and callouts, shape your reading space, and make diagrams and export
 
 One note, a few improvements: a [vault-image banner](https://yaroxy.github.io/obsidian-patch/features/banner.html), a [grouped itinerary](https://yaroxy.github.io/obsidian-patch/features/tables.html), and [code that fits its callout](https://yaroxy.github.io/obsidian-patch/features/callouts.html).
 
+## 0.10.0 release candidate
+
+Open a Markdown note and run **Patches: Open Patch Publisher**. WeChat offers eight article themes, preset or custom accent colors, section heading styles, rich-text copy and standalone HTML. RedNote offers 17 card themes and numbered 1080 px-wide PNGs. Open **Layout settings → Cover** to edit the title, author, date and summary, then drag and zoom the cover photo in the preview. Both platforms work offline with local images, including property wikilinks. The document icon opens the user guide. Vault-wide options are under **Settings → Patches → Patch Publisher**. [Patch Publisher guide](site/features/publisher.md) · [Chinese sample note](docs/examples/离线排版测试.md) · [Sample image](docs/examples/河岸路线.png)
+
+Run **Patches: Review unused images** to see local thumbnails and vault paths. Click a thumbnail to inspect it at full size. All images start unchecked. **Move to trash** rechecks your selection and uses the system or Obsidian trash configured under **Settings → Files and links → Deleted files**. If you chose permanent deletion, the command keeps the images. [Image cleanup guide](site/features/image-cleanup.md)
+
 ## New in 0.9.0
 
 Use **Settings → Patches → Editor → Heading numbering → This note…** to number a single note. For example, choosing Decimal hierarchy and starting at 10 saves just `patch-heading-numbering: decimal start=10` and displays **10 Methods** and **10.1 Materials**. Automatic numbers use bold text and a subtle theme-accent tint. [Note properties and examples](https://yaroxy.github.io/obsidian-patch/features/heading-levels.html#per-note-numbering-options)
@@ -23,12 +29,6 @@ Use **Settings → Patches → Editor → Heading numbering → This note…** t
 ![Per-note numbering options showing a first number of 10 and a live preview](docs/images/heading-numbering-note-settings.png)
 
 On desktop, dragging the window with Line Width enabled now avoids repeated checks of the same minimum size. The central workspace keeps its 500 px minimum as the sidebars narrow. [Window sizing guide](https://yaroxy.github.io/obsidian-patch/features/line-width.html#desktop-window-width) · [0.9.0 release notes and downloads](https://github.com/yaroxy/obsidian-patch/releases/tag/0.9.0)
-
-## In development
-
-Run **Patches: Review unused images** to see local thumbnails and vault paths. Click a thumbnail to inspect it at full size. All images start unchecked. **Move to trash** rechecks your selection and uses the system or Obsidian trash configured under **Settings → Files and links → Deleted files**. If you chose permanent deletion, the command keeps the images. [Image cleanup guide](site/features/image-cleanup.md)
-
-Open a Markdown note and run **Patches: Open Patch Publisher**. WeChat offers eight article themes, preset or custom accent colors, section heading styles, rich-text copy and standalone HTML. RedNote offers 17 card themes and numbered 1080 px-wide PNGs. Open **Layout settings → Cover** to edit the title, author, date and summary, then drag and zoom the cover photo in the preview. Both platforms work offline with local images, including property wikilinks. The document icon opens the user guide. Vault-wide options are under **Settings → Patches → Patch Publisher**. [Patch Publisher guide](site/features/publisher.md) · [Chinese sample note](docs/examples/离线排版测试.md) · [Sample image](docs/examples/河岸路线.png)
 
 ## Features
 

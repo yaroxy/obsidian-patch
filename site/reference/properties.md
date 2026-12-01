@@ -33,7 +33,9 @@ github: true
 
 This enables compatibility feedback. It does not publish or upload the note. You can opt in entire folders through **Callouts → GitHub folders** instead.
 
-## Publishing properties (in development)
+## Publishing properties
+
+These properties are available in the 0.10.0 release candidate.
 
 All publishing properties are optional. In the Properties editor, enter an image as `[[assets/cover.png]]`. In YAML source, quote the wikilink to keep it as text. **Save layout to note** writes the settings for the current platform. [Patch Publisher guide](../features/publisher.md)
 

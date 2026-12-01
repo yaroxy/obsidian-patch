@@ -1,6 +1,6 @@
 # Patch Publisher
 
-Available in development builds. Open a Markdown note and run **Patches: Open Patch Publisher**. The preview follows the note as you edit it. To preview one passage, select it and choose **Open Patch Publisher** from the editor context menu.
+Available in the 0.10.0 release candidate. Open a Markdown note and run **Patches: Open Patch Publisher**. The preview follows the note as you edit it. To preview one passage, select it and choose **Open Patch Publisher** from the editor context menu.
 
 ## Copy a WeChat article
 
@@ -25,7 +25,7 @@ The morning market opens at eight.
 Cross the bridge for a view of the river.
 ```
 
-**Copy caption** copies the text. **Copy current image** copies the selected card. **Export all PNGs** saves numbered files starting with `001.png`. At the 3:4 ratio, each card is 1080 × 1440 px. Exports go beside the note unless you set an export folder under **Settings → Patches → Patch Publisher**. [Per-note settings](../reference/properties.md#publishing-properties-in-development)
+**Copy caption** copies the text. **Copy current image** copies the selected card. **Export all PNGs** saves numbered files starting with `001.png`. At the 3:4 ratio, each card is 1080 × 1440 px. Exports go beside the note unless you set an export folder under **Settings → Patches → Patch Publisher**. [Per-note settings](../reference/properties.md#publishing-properties)
 
 ## Local images and offline help
 
