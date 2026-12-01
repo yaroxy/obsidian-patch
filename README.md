@@ -16,11 +16,11 @@ Edit tables and callouts, shape your reading space, and make diagrams and export
 
 One note, a few improvements: a [vault-image banner](https://yaroxy.github.io/obsidian-patch/features/banner.html), a [grouped itinerary](https://yaroxy.github.io/obsidian-patch/features/tables.html), and [code that fits its callout](https://yaroxy.github.io/obsidian-patch/features/callouts.html).
 
-## 0.10.0 release candidate
+## New in 0.10.0
 
-Open a Markdown note and run **Patches: Open Patch Publisher**. WeChat offers eight article themes, preset or custom accent colors, section heading styles, rich-text copy and standalone HTML. RedNote offers 17 card themes and numbered 1080 px-wide PNGs. Open **Layout settings → Cover** to edit the title, author, date and summary, then drag and zoom the cover photo in the preview. Both platforms work offline with local images, including property wikilinks. The document icon opens the user guide. Vault-wide options are under **Settings → Patches → Patch Publisher**. [Patch Publisher guide](site/features/publisher.md) · [Chinese sample note](docs/examples/离线排版测试.md) · [Sample image](docs/examples/河岸路线.png)
+Open a Markdown note and run **Patches: Open Patch Publisher**. WeChat offers eight article themes, preset or custom accent colors, section heading styles, rich-text copy and standalone HTML. RedNote offers 17 card themes and numbered 1080 px-wide PNGs. Open **Layout settings → Cover** to edit the title, author, date and summary, then drag and zoom the cover photo in the preview. Both platforms work offline with local images, including property wikilinks. The document icon opens the user guide. Vault-wide options are under **Settings → Patches → Patch Publisher**. [Patch Publisher guide](https://yaroxy.github.io/obsidian-patch/features/publisher.html) · [Chinese sample note](docs/examples/离线排版测试.md) · [Sample image](docs/examples/河岸路线.png)
 
-Run **Patches: Review unused images** to see local thumbnails and vault paths. Click a thumbnail to inspect it at full size. All images start unchecked. **Move to trash** rechecks your selection and uses the system or Obsidian trash configured under **Settings → Files and links → Deleted files**. If you chose permanent deletion, the command keeps the images. [Image cleanup guide](site/features/image-cleanup.md)
+Run **Patches: Review unused images** to see local thumbnails and vault paths. Click a thumbnail to inspect it at full size. All images start unchecked. **Move to trash** rechecks your selection and uses the system or Obsidian trash configured under **Settings → Files and links → Deleted files**. If you chose permanent deletion, the command keeps the images. [Image cleanup guide](https://yaroxy.github.io/obsidian-patch/features/image-cleanup.html) · [0.10.0 release notes and downloads](https://github.com/yaroxy/obsidian-patch/releases/tag/0.10.0)
 
 ## New in 0.9.0
 

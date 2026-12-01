@@ -59,7 +59,7 @@ const groups = [
       </div>
     </section>
     <section class="patches-start">
-      <div><h2>Start a new RedNote card.</h2><p>In the 0.10.0 release candidate, put a page break between two paragraphs, then open Patch Publisher to preview the cards.</p><a :href="withBase('/features/publisher.html#export-rednote-cards')">Try the publishing example →</a></div>
+      <div><h2>Start a new RedNote card.</h2><p>In Patches 0.10.0, put a page break between two paragraphs, then open Patch Publisher to preview the cards.</p><a :href="withBase('/features/publisher.html#export-rednote-cards')">Try the publishing example →</a></div>
       <div class="patches-code"><div>REDNOTE PAGE BREAK <span>Markdown</span></div><pre><code>The morning market opens at eight.
 
 <span>&lt;!-- card:break --&gt;</span>

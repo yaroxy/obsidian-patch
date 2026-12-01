@@ -1,6 +1,6 @@
 # Review unused images
 
-Available in the 0.10.0 release candidate. Run **Patches: Review unused images** to see vault images with no references found. Each row shows the filename, vault path and a thumbnail. Click a thumbnail to inspect it at full size.
+Available in Patches 0.10.0. Run **Patches: Review unused images** to see vault images with no references found. Each row shows the filename, vault path and a thumbnail. Click a thumbnail to inspect it at full size.
 
 1. Select the images you want to remove. Every row starts unchecked. **Close** leaves the files in place.
 2. Choose **Move to trash**. Patches checks the selection again and keeps images that have been linked, edited, renamed or replaced since the preview.

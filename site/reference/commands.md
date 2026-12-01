@@ -4,8 +4,8 @@ Open Obsidian’s command palette and search for **Patches:**. Context-sensitive
 
 | Command | When to use it |
 | --- | --- |
-| [**Review unused images**](../features/image-cleanup.md) (0.10.0 candidate) | Preview unreferenced images, choose which to keep and move selected images to the configured system or Obsidian trash. |
-| [**Open Patch Publisher**](../features/publisher.md) (0.10.0 candidate) | Live offline preview for WeChat articles and RedNote cards. Choose a theme, copy or export HTML and PNGs. Open it from the editor context menu to preview a selection. |
+| [**Review unused images**](../features/image-cleanup.md) (0.10.0) | Preview unreferenced images, choose which to keep and move selected images to the configured system or Obsidian trash. |
+| [**Open Patch Publisher**](../features/publisher.md) (0.10.0) | Live offline preview for WeChat articles and RedNote cards. Choose a theme, copy or export HTML and PNGs. Open it from the editor context menu to preview a selection. |
 | **Insert HTML table** | Create a table with the visual editor. |
 | **Edit HTML table** | Edit the HTML table at the cursor. |
 | **Convert Markdown tables to HTML** | Convert the table at the cursor or a selection of complete tables. |

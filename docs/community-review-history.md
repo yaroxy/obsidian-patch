@@ -276,6 +276,12 @@ The maintainer confirmed that the Community Directory branch preview passed for 
 
 The tag-dispatched workflow built, tested and attested all three Community files and created the unpublished GitHub draft `Patches 0.10.0` (release ID `465058493`). The draft notes matched the 0.10.0 changelog. Each downloaded attachment matched the tested local candidate byte for byte and passed GitHub attestation verification for the tag, source commit and release workflow. [Release workflow](https://github.com/yaroxy/obsidian-patch/actions/runs/46691591263)
 
+### 0.10.0 published on GitHub — 2026-12-02 (Taipei)
+
+GitHub published Patches 0.10.0 on December 1 at 16:40:30 UTC (December 2 at 00:40:30 in Taipei) and marked it as the latest stable release. Tag `0.10.0` points to the approved candidate `0ea6b5de8daa30771b6a2e774dedf07442c88376`. The public downloads for `main.js`, `manifest.json` and `styles.css` each matched the tested and attested candidate byte for byte. [GitHub release](https://github.com/yaroxy/obsidian-patch/releases/tag/0.10.0) · [Release workflow](https://github.com/yaroxy/obsidian-patch/actions/runs/46691591263)
+
+Immediately after GitHub publication, the public Directory listing still showed 0.9.0 in its **Current version** field. [Directory listing](https://community.obsidian.md/plugins/patches)
+
 ## Before the next review
 
 1. Read the current [developer policies](https://docs.obsidian.md/community-directory/developer-policies), then compare the candidate's source and default build against the previously failing patterns above. Remote dependency updates remain outside the Community distribution.

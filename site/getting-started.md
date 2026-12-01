@@ -15,8 +15,8 @@ Lucide icons are ready to use. For brand logos, select **Settings → Patches �
 
 [Open the Community Directory listing](https://community.obsidian.md/plugins/patches).
 
-::: tip Try the 0.10.0 release candidate
-Run **Patches: Open Patch Publisher** to copy a WeChat article or export RedNote image cards. To inspect unused images before removing them, run **Patches: Review unused images**. [Publishing guide](features/publisher.md) · [Image cleanup guide](features/image-cleanup.md)
+::: tip New in 0.10.0
+Run **Patches: Open Patch Publisher** to copy a WeChat article or export RedNote image cards. To inspect unused images before removing them, run **Patches: Review unused images**. [Publishing guide](features/publisher.md) · [Image cleanup guide](features/image-cleanup.md) · [0.10.0 release notes and downloads](https://github.com/yaroxy/obsidian-patch/releases/tag/0.10.0)
 :::
 
 ::: tip Per-note numbering in 0.9.0

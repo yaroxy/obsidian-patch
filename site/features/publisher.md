@@ -1,6 +1,6 @@
 # Patch Publisher
 
-Available in the 0.10.0 release candidate. Open a Markdown note and run **Patches: Open Patch Publisher**. The preview follows the note as you edit it. To preview one passage, select it and choose **Open Patch Publisher** from the editor context menu.
+Available in Patches 0.10.0. Open a Markdown note and run **Patches: Open Patch Publisher**. The preview follows the note as you edit it. To preview one passage, select it and choose **Open Patch Publisher** from the editor context menu.
 
 ## Copy a WeChat article
 
